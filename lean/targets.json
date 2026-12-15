@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-022419-8EDF-CoherenceVectorAndSpectrumConvergeToBottom",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "01f0acef234eba31a1285d7be0bb23967504e2959b1de8b39009866084f3eabf",
+      "source": {
+        "revision": "ddb11dd99476c70b7ea25b1ace213bc5f8ab15ea",
+        "path": "README.md",
+        "sha256": "fdaba8be4f5da6dec6874b7b0a48c76f1cc0428af66ea25f484beced089dfffa",
+        "authors": [
+          "Yanet Alvarez",
+          "Marcelo Losada",
+          "Mariela Portesi",
+          "Gustavo M Bosyk"
+        ],
+        "locator": "Journal and PDF pp. 4–5, closing paragraph of Section 3.1 and Lemma 2 in Section 3.2.",
+        "prior_credit": "Alvarez, Losada, Portesi and Bosyk pose the sequence question and rule it out for every fixed dimension of at least two in Lemma 2 of the same journal article. Trureturing later proved a uniform product bound that implies the same nonexistence."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a fixed integer $d \\ge 2$ and a sequence of density matrices $(\\rho_n)_{n\\in\\mathbb N}$ on $\\mathbb C^d$ whose coherence vectors $\\nu(\\rho_n)$ and decreasing spectra $\\lambda(\\rho_n)$ both converge componentwise to the uniform vector $\\mathbf{0}_d=(1/d,\\ldots,1/d)$?\n\nEquivalently, can such a sequence satisfy\n$$\\lim_{n\\to\\infty}\\nu_1(\\rho_n)\\lambda_1(\\rho_n)=\\frac{1}{d^2}\\,?$$",
+          "title": "Alvarez–Losada–Portesi–Bosyk on simultaneous convergence of the coherence vector and spectrum to the majorization bottom",
+          "value": "Formalizes whether a common sequence of states can approach the two uniform vectors, a limiting form of the coherence–mixedness trade-off."
+        },
+        "zh": {
+          "statement": "是否存在一个固定整数 $d \\ge 2$，以及 $\\mathbb C^d$ 上的密度矩阵序列 $(\\rho_n)_{n\\in\\mathbb N}$，使得相干向量 $\\nu(\\rho_n)$ 和降序谱 $\\lambda(\\rho_n)$ 都逐分量收敛到均匀向量 $\\mathbf{0}_d=(1/d,\\ldots,1/d)$？\n\n等价地，是否存在这样的序列满足\n$$\\lim_{n\\to\\infty}\\nu_1(\\rho_n)\\lambda_1(\\rho_n)=\\frac{1}{d^2}\\,?$$",
+          "title": "Alvarez、Losada、Portesi 与 Bosyk 的相干向量和谱同时趋于优序底元问题",
+          "value": "将是否能用同一状态序列同时逼近两个均匀向量的问题形式化，刻画相干性与混合度权衡的极限情形。"
+        }
+      }
+    }
+  }
 }
