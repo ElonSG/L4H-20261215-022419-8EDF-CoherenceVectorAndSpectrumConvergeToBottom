@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "最小维数 d=2 给出 c=1/2 与 c²=1/4。在排除的 d=1，矩阵 [1] 的谱和相干向量均为 (1)，对应常值序列确实满足极限。",
+      "clause": "fixed-dimension",
+      "conclusion": "固定 d 后 c=1/d 是正的常数，且 c²<c。由此可将同一维数的逐状态界用于排除目标极限。",
+      "definitions": "有限维 Hilbert 空间在选定基下表示为 ℂ^d。满足 d≥2 的整数与满足 2≤d 的自然数一一对应。",
+      "dependencies": "自然数次序保证 Fin d 非空。嵌入实数后，d≥2 保证 0<c≤1/2。",
+      "hypotheses": "原文引理 1 明写 d≥2，末段在同一维数设置下引出引理 2，其中每个 ρₙ 属于同一个 S(ℋ_d)。",
+      "nonvacuity": "每个 d≥2 都有密度矩阵 I_d/d，可形成同维数的常值序列。",
+      "quantifiers": "存在量词先选择单一的 d 和维数证明 hd，后续的矩阵序列及坐标序列依赖同一 d。目标取否定后，对每个 d≥2 均排除见证。",
+      "scope_and_credit": "逐字证据为 README 第 5 行、Target 第 46 行。维数范围由原作者第 4 页引理 1 和第 5 页引理 2 的固定空间给出。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=4 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "半正定允许零特征值和秩亏。自然数索引允许常值、重复状态与任意初始有限段。",
+      "clause": "density-sequence",
+      "conclusion": "矩阵谱的各项非负且总和等于矩阵迹一。因此每项降序谱都是 d 元概率向量，可应用首分量夹逼。",
+      "definitions": "有限维下，密度算符在正交归一基中是复半正定矩阵，其迹为一。半正定性也提供 Hermitian 性。",
+      "dependencies": "使用有限维谱定理、迹等于特征值和，以及 PosSemidef 提供的 isHermitian。",
+      "hypotheses": "每个 n 都满足状态条件，且矩阵的行列索引均为同一个 Fin d。",
+      "nonvacuity": "d=2 时，I₂/2 和 diag(1,0) 都满足状态条件，分别检验满秩与秩一。",
+      "quantifiers": "ρ 是从 ℕ 到固定矩阵空间的存在见证，hρ 对每个 n 同时要求半正定及迹为一。ν 同样以 ℕ 为指标，随后逐项由 ρₙ 的定义限定。",
+      "scope_and_credit": "逐字证据为 README 第 5 行、Target 第 46–47 行。固定状态空间来自论文引理 2。密度矩阵的显式条件见 README 第 16 行。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "模方为零及并列值均合法。降序排列只取数值，任何并列坐标的交换给出同一有序向量。",
+      "clause": "fixed-basis",
+      "conclusion": "任何给定的固定正交归一基都可通过取坐标转化为 Target 的标准坐标。对同一物理态，换固定基会改变坐标模方，但矩阵的谱在酉相似下保持一致。",
+      "definitions": "选择原文固定正交归一基后，态和向量用矩阵及坐标表示。固定基中的 Born 概率为 Complex.normSq (ψ j k)。",
+      "dependencies": "通过正交归一坐标识别范数和内积。排序使用 Target 第 6–8 行的实数对偶次序。",
+      "hypotheses": "原文第 2.2 节在定义相干性之前固定非相干基。所有状态及纯态分解均在该坐标中读取。",
+      "nonvacuity": "d=2 的坐标纯态 e₀ 有降序模方 (1,0)，而同一基中 (e₀+e₁)/√2 有模方 (1/2,1/2)。",
+      "quantifiers": "对每个 n 及每个分解，所有 ψⱼ 的坐标都使用同一 Fin d 的标准坐标。量词中没有随 n 变化的基参数。",
+      "scope_and_credit": "逐字证据为 README 第 16 行、Target 第 21 行。固定基和纯态模方取自论文第 2.2 节式 (9)。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=0 时权重和为零，因而无法成为分解。允许个别权重为零，此时仍可为对应 ψ 选任意单位向量。",
+      "clause": "finite-pure-decomposition",
+      "conclusion": "任何有限纯态分解都能用 Fin m 枚举至此谓词，反过来该谓词中的单位向量和非负权重给出同一分解。向量的整体相位在投影和模方中消去。",
+      "definitions": "Fin m 表示 m 项。向量归一化由模方和为一表达。vecMulVec (ψ j) (star (ψ j)) 的 (i,k) 项为 ψⱼ(i)·conj(ψⱼ(k))，即秩一投影的矩阵元。",
+      "dependencies": "有限和、复共轭、向量外积和密度矩阵的谱分解。",
+      "hypotheses": "实权重非负且全部权重和为一。重构等式在复矩阵中成立，其中权重通过实数到复数的标准嵌入作用于矩阵。",
+      "nonvacuity": "谱分解为每个状态提供一组有限分解。秩一状态可用单个单位向量和权重 1 表示。",
+      "quantifiers": "对于给定 ρ，coherenceSet 中的 m、p、ψ 可任取任何满足 IsDecomposition 的有限分解。每项 j 的权重和归一化分别受全称条件约束。",
+      "scope_and_credit": "逐字证据为 README 第 18 行、Target 第 12–15 行。原作者在第 2.2 节式 (10) 取全部有限纯态分解。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "并列模方、零模方和零权重不改变运算含义。单项纯态分解的平均就是该态的降序模方。",
+      "clause": "ordered-ensemble-average",
+      "conclusion": "加权平均保持非负、和为一及降序。IsMajorizationUpperBound 对 u 的再次排序给出同一向量。处理次序保留式 (11) 的逐纯态先排序再平均。",
+      "definitions": "每项先对坐标模方以实数对偶次序排序，再逐分量按 pⱼ 加权求和。Tuple.sort 使用 ℝᵒᵈ，因此输出在实数原序下为降序。",
+      "dependencies": "排序保留分量与总和，非负线性组合保留逐项的降序不等式。使用 Target 第 6–8、17–21、29–31 行。",
+      "hypotheses": "每个纯态的坐标模方组成非负且和为一的向量，各权重非负且和为一。",
+      "nonvacuity": "d=2 时，I₂/2 的等权坐标基分解给 u=(1,0)。式 (11) 下它也有由两个正交等模态组成的等权分解，给 u=(1/2,1/2)。",
+      "quantifiers": "每个满足 IsDecomposition 的三元组 m、p、ψ 决定一个 u。对于每个坐标 i，u(i) 对所有分解项求和。",
+      "scope_and_credit": "逐字证据为 README 第 18 行、Target 第 19–21 行。模方、纯态排序与分解平均对应式 (9)–(11)。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第 1 个前缀比较最大分量，第 d 个前缀由总和一取等。上确界由优序刻画，允许所有分解的平均向量都与上确界不同。",
+      "clause": "majorization-supremum",
+      "conclusion": "上界性加上所有上界都支配它，恰好给出优序上确界。若两个候选都是最小上界，则双向优序给出各前缀和相等，逐项作差便得两向量相同。原文第 2.1 节的完备格给出存在性。",
+      "definitions": "Majorizes x y 要求每个有效前缀的 y 和不超过 x 和，并要求总和相等。List.ofFn 在 Fin d 坐标顺序中列出一个长度为 d 的向量。",
+      "dependencies": "使用 Target 第 23–38 行的前缀和、归一化和反单调性，以及论文第 2.1 节的优序格结构。后续逐状态乘积界仅用上界这一项前提。",
+      "hypotheses": "候选上界必须反单调、各分量非负且总和为一。所有比较均在相同长度的降序概率向量之间。",
+      "nonvacuity": "向量 (1,0,…,0) 对任意状态都是上界。I_d/d 的标准基分解已达到该上界，所以在此例最小上界正是此向量。",
+      "quantifiers": "对所有 u∈coherenceSet 取上界，再要求每个同样合格的上界 v 都优序支配 ν。最终命题对每个 n 要求 νₙ 满足此定义。",
+      "scope_and_credit": "逐字证据为 README 第 18 行、Target 第 36–38 行。原作者以式 (12) 定义相干向量，上界与前缀和方向由第 2.1 节及式 (11)–(12) 确定。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=2 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最大特征值可以有重数。秩亏允许部分特征值等于零。对迹一状态，最大特征值至少为 1/d 且为正。",
+      "clause": "largest-components",
+      "conclusion": "非空有限实数集合的上确界等于最大值。谱重数在完整谱中保留，最大值由值域即可确定。于是目标乘积正是论文的 ν₁(ρₙ)λ₁(ρₙ)。",
+      "definitions": "Fin d 中的 ⟨0, by omega⟩ 对应降序相干向量的第一个坐标。largestEigenvalue 定义为 Hermitian 实特征值有限值域的上确界。",
+      "dependencies": "依赖 Target 第 28、40–42、50–51 行、非空有限谱的最大值性质及反单调性。",
+      "hypotheses": "d≥2 保证谱值域非空。半正定性提供 Hermitian 性及谱的非负性。相干向量的反单调性在其上界条件中给出。",
+      "nonvacuity": "ρ=I_d/d 时，ν₁=1、λ₁=1/d。对固定基下等模纯态，ν₁=1/d、λ₁=1。两种情形中两个因子的角色都已由定义确定。",
+      "quantifiers": "对每个 n，从其相干向量和矩阵谱各取最大分量，相乘于实数中。",
+      "scope_and_credit": "逐字证据为 README 第 16 行、Target 第 50–51 行。相干首项的文字说明在 README 第 18 行。原文第 2.3 节及引理 2 指定这两个首分量。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=4 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d=2 时，逐项下界为 1/2，目标极限为 1/4。所有更大固定 d 同样有严格间隔。极限不要求单调、严格正权重或满秩。",
+      "clause": "product-limit",
+      "conclusion": "原文的等号会迫使两个最大分量各为 1/d，因为二者均至少为 1/d。每个概率向量随即所有分量等于 1/d。引理 1 说明这会让 ρ* 同时是最大相干纯态及 I_d/d，二者在 d≥2 时秩不同。\n\n固定逐状态界也可独立推出否证。设 A=√ρ，取 A 的列组成分解，正权重 pⱼ=ρⱼⱼ，零权重列可用任一单位向量。归一化后 pⱼ|ψⱼ(i)|²=|Aᵢⱼ|²。上界的首前缀给 ν₁≥∑ⱼ|Aⱼⱼ|²。柯西–施瓦茨给 (Tr A)²≤d∑ⱼ|Aⱼⱼ|²。以 L=λ₁，有 1=∑ᵢλᵢ≤√L∑ᵢ√λᵢ=√L Tr A，连起来得 ν₁L≥1/d。闭半直线 [1/d,∞) 包含这一乘积序列的极限，而 d≥2 时 1/d²<1/d。这个逐状态界的正式声明归功于 Trureturing，闭半直线论证给出到本题的数学桥接。",
+      "definitions": "函数值为 ν₁(ρₙ)λ₁(ρₙ)，邻域中心是自然数 d 转成实数后求平方再取倒数的 1/d²。",
+      "dependencies": "原论证用第 4 页引理 1 及第 5 页引理 2 中调用的连续性和紧致性。后续桥接用实数闭序及 result 的逐状态界。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=4 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=5 https://github.com/the-omega-institute/trureturing/blob/4e9d72cabef7f13c156d08795a3889fe9439ccd3/D5/S3/Quantum/Information/CoherenceVectorSpectrumProductBound.lean#L232-L241",
+      "hypotheses": "在任意固定 d≥2 下，状态及其相干向量逐项满足上述条件。源文引理 2 以乘积的连续性与有限维状态集紧致性推出，若有这个极限，则有状态 ρ* 使乘积恰等于 1/d²。",
+      "nonvacuity": "常值 I_d/d 序列的乘积恒为 1/d，有明确的实极限，并满足全部逐项条件。它与目标极限相差 (d−1)/d²。",
+      "quantifiers": "目标存在量词下，Tendsto 约束给定状态序列全部乘积项的渐近行为，源滤子为自然数 atTop，目的滤子为实数邻域。",
+      "scope_and_credit": "逐字证据为 README 第 8 行、Target 第 49–52 行。原作者证明的是冻结存在命题的否定，登记为 written-result。逐状态界作为 prior-solution 归功于 Trureturing。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=5 https://github.com/the-omega-institute/trureturing/blob/4e9d72cabef7f13c156d08795a3889fe9439ccd3/D5/S3/Quantum/Information/CoherenceVectorSpectrumProductBound.lean#L232-L241",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无论最大分量是否有重数，夹逼均成立。固定 d 用于让同一 c 以及 d−1 在夹逼中保持恒定。",
+      "clause": "simultaneous-convergence",
+      "conclusion": "若两向量逐分量趋于底元，则 aₙ,bₙ→c，乘法连续性给 aₙbₙ→c²。反之，c≤aₙ≤aₙbₙ/c 且 c≤bₙ≤aₙbₙ/c，夹逼给 aₙ,bₙ→c。任一分量 xₙ 若属于最大项为 mₙ 的向量，则由总和一及其余 d−1 项各至多为 mₙ 得 1−(d−1)mₙ≤xₙ≤mₙ。两端均趋于 c，所以所有分量都趋于 c。此等价在每个候选序列上成立。",
+      "definitions": "原文 0_d 是 d 项均为 1/d 的降序概率向量。设 c=1/d，aₙ、bₙ 分别为 ν(ρₙ)、λ(ρₙ) 的首项。",
+      "dependencies": "用实数乘法的连续性、夹逼定理、有限维固定长度和概率归一化。",
+      "hypotheses": "两向量降序、非负、总和为一，故 aₙ,bₙ≥c>0。",
+      "nonvacuity": "对抽象概率向量，可令 aₙ=c+εₙ，尾部各为 c−εₙ/(d−1)，且令另一向量均匀，其中 εₙ=c/(n+1)。这个向量例同时满足两种收敛表达，等价本身仅依赖概率向量条件。",
+      "quantifiers": "同一个固定 d 和同一个 ρₙ 序列用于两组向量。逐分量收敛要求对每个固定坐标 i，两个对应实数序列均趋于 1/d。",
+      "scope_and_credit": "逐字证据为 README 第 5 行、Target 第 48–52 行。原作者在第 3.1 节末提出同时趋于底元的问题，并在引理 2 使用等价的标量极限形式。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=4 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=5",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d98299d84d051386529d80d56359525a2b2a5695ded7973d625fe16a098de16",
+  "repository": "lean4human/L4H-20261215-022419-8EDF-CoherenceVectorAndSpectrumConvergeToBottom",
+  "reviewer_operation": "site-review-70ixfd9lEph0R95ndX08aNwI1DsmG35VA_lpWvf70nE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-022419-8EDF-CoherenceVectorAndSpectrumConvergeToBottom 的审查修订为 1，冻结题仓提交为 ddb11dd99476c70b7ea25b1ace213bc5f8ab15ea。review-context.json 与 HTTP 200 的 review-envelope.json 正文相等，状态为 awaiting_review。registered-context.json 的 HTTP 200 正文给出同一题号、题仓和出版修订，publicationUrl 含同一提交。README 第 1、5–8、12、16–18 行的题名、陈述、出处及假设与登记及英文版一致。实施载荷与登记的英中文题名、陈述、出处及假设一致。Target 与登记和出版载荷解码后的 leanStatement 及实施件 Target 逐字节相同，含末尾换行。重算 SHA-256 为 01f0acef234eba31a1285d7be0bb23967504e2959b1de8b39009866084f3eabf，与冻结摘要一致。实施清单的 Target、出版载荷和幂等键三项摘要均复算一致。\n\n固定 source.pdf 是 2023 年 5 月 10 日期刊刊载版，共 11 页，首页刊出 DOI 10.1088/1572-9494/acc92f、作者、卷及文章号。PDF SHA-256 828d4ab9b20e76bdc9624c42a6fad12bc57f36a1c8057b423d1fdca8445dae02 与 intake 和实施件相符，档案 dossier.md 的 Git blob 复算为 23e72ce30bc3cc19b42c1f0fb4e3331c73566dd3。第 4 页第 3.1 节末段续至第 5 页，其原话为 “An important remark follows: one might think that the result of lemma 1 does not guarantee a coherence–mixedness compromise, because it could be the case that there exists a sequence of quantum states for which the coherence vector and spectrum converge both to the bottom vector simultaneously.” 该段下一句指向引理 2。引理 2 在固定的 S(ℋ_d) 上明确排除 ν₁(ρₙ)λ₁(ρₙ)→1/d²，维数范围沿用第 4 页引理 1 的 d≥2。原文随后用连续性和紧致性将假设的极限转为某个状态上的等号，再由引理 1 排除。第 2.1 至 2.3 节及式 (9)–(12) 给足优序、底元、有限分解、相干向量及谱的定义。第 4 页列出的 (C5) 印刷方向与式 (11)–(12) 的上界方向相反，本题的上界方向由定义式与引理 2 所用的同一相干向量确定。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=1 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=2 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=3 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=4 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=5\n\n登记将四位作者列为提问者，登记类型为 written-result，主题标记为 Proved in the source，且将第 5 页引理 2 引用标为 written-proof。论文 §2.2 在给出相干向量相关性质时指向文献 [24]，即 Bosyk、Losada、Massri、Freytes 与 Sergioli 的 2021 年论文。后续结果以 prior-solution 归功于 Trureturing。固定实施记录和档案定位 D5.S3.Quantum.Information.CoherenceVectorSpectrumProductBound.result 于提交 4e9d72cabef7f13c156d08795a3889fe9439ccd3 的第 232–241 行。其范围是每个 d≥1、每个复半正定迹一矩阵、每个满足分解平均优序上界条件的降序概率向量，结论为首分量乘积至少为 1/d。冻结的 IsCoherenceVector 第一项提供该上界前提。逐项施界再取极限给出本题的数学桥接。该序列桥接的验证范围为静态数学与接口比对。现有固定题号 L4H-20261210-123834-FBD0-AlvarezLosadaPortesiBosykCoherenceSpectrumProductBound 对应第 7 页猜想 5 式 (20) 的逐状态界，而本题对应第 4–5 页序列问题及引理 2。题目比对范围为所给固定档案与公示快照。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=4 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=5 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=7 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=10 https://github.com/the-omega-institute/trureturing/blob/4e9d72cabef7f13c156d08795a3889fe9439ccd3/D5/S3/Quantum/Information/CoherenceVectorSpectrumProductBound.lean#L28-L48 https://github.com/the-omega-institute/trureturing/blob/4e9d72cabef7f13c156d08795a3889fe9439ccd3/D5/S3/Quantum/Information/CoherenceVectorSpectrumProductBound.lean#L232-L241 https://github.com/lean4human/L4H-20261210-123834-FBD0-AlvarezLosadaPortesiBosykCoherenceSpectrumProductBound/blob/e2a89b84f9f7a28c90e8ab1b294e64fc76d33794/lean/targets/proposition/Target.lean\n\n实际接受格式以 /private/tmp/lean4human-trureturing-import.kWL1868m/upstream-dev-151c0ee11f9/reconcile-1641/reconcile-1830-recovery/readback-1905/three-sshx-review-vmrxw_zz/frozen-receipts-0384/remark3Item2/remark3Item2 下的 request.json、response.json、after.json 和 disclosure.json 为准。response 为 HTTP 200，after 为 HTTP 200、修订 2、状态 submitted，disclosure 为 HTTP 200 且 outcome=accepted。按键排序和紧凑 UTF-8 序列化，剔除 agentDisclosure 的参考请求摘要为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，响应正文摘要为 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6，均与披露回执相符。本证据采用同一请求核心字段，与出版 OpenAPI 的 ProblemReviewInput 形状一致。reading 内为英中文各三个纯文本字段，proposal 的每对引文分别取自冻结 README 与 Target，audit 对应同序的条目标识并采用 supported 和 matches。参考请求的 agentDisclosure 属于那次提交的披露记录，本证据为审核请求正文。",
+  "source_digest": "fdaba8be4f5da6dec6874b7b0a48c76f1cc0428af66ea25f484beced089dfffa",
+  "target_id": "proposition"
+}
